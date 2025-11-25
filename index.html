@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Panel</h2>
+            <button class="toggle-sidebar" id="toggleSidebar">☰</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
+            <a href="#" class="nav-link" data-page="users"><i class="fas fa-users"></i>  Users</a>
+            <a href="#" class="nav-link" data-page="tasks">✓ Tasks</a>
+            <a href="#" class="nav-link" data-page="settings">⚙️ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <nav class="navbar">
+            <div class="navbar-left">
+                <input type="text" class="search-bar" id="searchBar" placeholder="Search...">
+            </div>
+            <div class="navbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                </button>
+                <div class="profile-dropdown">
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fa-solid fa-user"></i>
+                    </button>
+                    <div class="dropdown-menu" id="dropdownMenu">
+                        <a href="#">Profile Settings</a>
+                        <a href="#">Logout</a>
+                    </div>
+                </div>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+            </div>
+        </nav>
+
+        <div class="content">
+            <section id="dashboard-page" class="page active">
+                <h1>Dashboard</h1>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p class="stat-number" id="totalUsers">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Tasks</h3>
+                        <p class="stat-number" id="activeTasks">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Completed</h3>
+                        <p class="stat-number" id="completedTasks">0</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Activity Chart</h2>
+                    <div class="chart">
+                        <div class="bar" style="height: 60%;"></div>
+                        <div class="bar" style="height: 80%;"></div>
+                        <div class="bar" style="height: 40%;"></div>
+                        <div class="bar" style="height: 90%;"></div>
+                        <div class="bar" style="height: 70%;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users-page" class="page">
+                <h1>Users</h1>
+
+                <div class="controls">
+                    <input type="text" id="userSearch" class="search-input" placeholder="Search users...">
+                    <div class="sort-buttons">
+                        <button id="sortAZ">Sort A-Z</button>
+                        <button id="sortZA">Sort Z-A</button>
+                    </div>
+                    <div style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+                        <button id="importRandomUser" class="btn-primary">Import Random User</button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>City</th>
+                                <th>Company</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pagination" id="pagination"></div>
+            </section>
+
+            <section id="tasks-page" class="page">
+                <h1>Task Automation Panel</h1>
+
+                <div class="task-form-container">
+                    <h2>Add New Task</h2>
+                    <form id="taskForm" class="task-form">
+                        <input type="text" id="taskTitle" placeholder="Task Title" required>
+                        <textarea id="taskDescription" placeholder="Description"></textarea>
+                        <select id="taskPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <input type="date" id="taskDeadline" required>
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </form>
+                </div>
+
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="high">High Priority</button>
+                    <button class="filter-btn" data-filter="medium">Medium Priority</button>
+                    <button class="filter-btn" data-filter="low">Low Priority</button>
+                    <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+                </div>
+
+                <div class="tasks-list" id="tasksList">
+                </div>
+            </section>
+
+            <section id="settings-page" class="page">
+                <h1>Settings</h1>
+
+                <div class="settings-container card">
+                    <div class="setting-group">
+                        <h2>Theme</h2>
+                        <p class="muted">Choose visual theme for the dashboard</p>
+
+                        <div class="setting-row">
+                            <label class="radio">
+                                <input type="radio" name="themeOption" value="light" id="settingsThemeLight">
+                                <span>Light</span>
+                            </label>
+
+                            <label class="radio">
+                                <input type="radio" name="themeOption" value="dark" id="settingsThemeDark">
+                                <span>Dark</span>
+                            </label>
+
+                            <label class="radio">
+                                <input type="radio" name="themeOption" value="system" id="settingsThemeSystem">
+                                <span>System</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="setting-group">
+                        <h2>General</h2>
+                        <p class="muted">UI and data preferences</p>
+
+                        <div class="setting-row">
+                            <label for="settingsItemsPerPage">Items per page (users)</label>
+                            <input type="number" id="settingsItemsPerPage" min="1" max="50" value="5" class="small-input">
+                        </div>
+
+                        <div class="setting-row">
+                            <label for="settingsSortOrder">Default sort</label>
+                            <select id="settingsSortOrder">
+                                <option value="asc">A → Z</option>
+                                <option value="desc">Z → A</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-row" style="align-items:center;">
+                            <label>Show notifications</label>
+                            <label class="switch">
+                                <input type="checkbox" id="settingsShowNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="setting-group">
+                        <h2>Data</h2>
+                        <p class="muted">Manage local data and reset preferences</p>
+
+                        <div class="setting-row buttons-row">
+                            <button id="clearTasksBtn" class="btn-danger">Clear Saved Tasks</button>
+                            <button id="clearUsersBtn" class="btn-danger">Clear Saved Users</button>
+                            <button id="resetSettingsBtn" class="btn-primary">Reset Settings</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 id="modalTitle">Modal Title</h2>
+            <p id="modalMessage">Modal message goes here</p>
+            <button id="modalBtn" class="btn-primary">Confirm</button>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+    users: [],
+    tasks: [],
+    currentPage: 1,
+    itemsPerPage: 5,
+    sortOrder: 'asc',
+    currentFilter: 'all',
+    editingTaskId: null
+};
+
+function $(sel){ return document.querySelector(sel); }
+function $all(sel){ return Array.from(document.querySelectorAll(sel)); }
+
+function showToast(message, type = 'success') {
+    const toast = $('#toast') || createToastNode();
+    toast.textContent = message;
+    toast.className = `toast show ${type}`;
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function createToastNode(){
+    const d = document.createElement('div');
+    d.id = 'toast';
+    d.className = 'toast';
+    document.body.appendChild(d);
+    return d;
+}
+
+function showModal(title, message, onConfirm) {
+    const modal = $('#modal') || createModalNode();
+    const t = modal.querySelector('#modalTitle');
+    const m = modal.querySelector('#modalMessage');
+    const btn = modal.querySelector('#modalBtn');
+    t.textContent = title;
+    m.textContent = message;
+    modal.classList.add('show');
+    btn.onclick = () => {
+        modal.classList.remove('show');
+        if (typeof onConfirm === 'function') onConfirm();
+    };
+}
+function createModalNode(){
+    const wrapper = document.createElement('div');
+    wrapper.id = 'modal';
+    wrapper.className = 'modal';
+    wrapper.innerHTML = `
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <p id="modalMessage"></p>
+            <button id="modalBtn" class="btn-primary">Confirm</button>
+        </div>`;
+    document.body.appendChild(wrapper);
+    $('#closeModal')?.addEventListener('click', ()=> wrapper.classList.remove('show'));
+    return wrapper;
+}
+
+function escapeHtml(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function initTheme(){
+    if (window.appSettings && typeof window.appSettings.loadSettings === 'function') {
+        try {
+            window.appSettings.loadSettings();
+            return;
+        } catch (e) {
+            console.warn('appSettings.loadSettings failed, falling back to legacy theme', e);
+        }
+    }
+
+    const saved = localStorage.getItem('theme') || 'light';
+    if (saved === 'dark') document.body.classList.add('dark-mode');
+    else document.body.classList.remove('dark-mode');
+    updateThemeIcon();
+}
+
+function toggleTheme(){
+    if (window.appSettings && typeof window.appSettings.applySettings === 'function' && typeof window.appSettings.saveSettings === 'function') {
+        try {
+            const appState = window.state || (window.state = {});
+            appState.settings = appState.settings || {};
+            const current = appState.settings.theme || localStorage.getItem('theme') || 'light';
+            let effectiveDark = document.body.classList.contains('dark-mode');
+            if (current === 'system' && window.matchMedia) {
+                effectiveDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            }
+            appState.settings.theme = effectiveDark ? 'light' : 'dark';
+            window.appSettings.saveSettings();
+            window.appSettings.applySettings();
+            if (typeof showToast === 'function') showToast('Theme updated', 'info');
+            return;
+        } catch (e) {
+            console.warn('appSettings toggle failed, falling back', e);
+        }
+    }
+
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    updateThemeIcon();
+    if (typeof showToast === 'function') showToast('Theme updated', 'info');
+}
+
+function getCurrentThemeSetting() {
+    try {
+        if (window.state && window.state.settings && window.state.settings.theme) return window.state.settings.theme;
+        const raw = localStorage.getItem('appSettings');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.theme) return parsed.theme;
+        }
+        const legacy = localStorage.getItem('theme');
+        if (legacy) return legacy;
+    } catch (e) { }
+    return 'light';
+}
+
+function setThemeSetting(value) {
+    try {
+        if (window.state) {
+            window.state.settings = window.state.settings || {};
+            window.state.settings.theme = value;
+        }
+        const raw = JSON.parse(localStorage.getItem('appSettings') || '{}');
+        raw.theme = value;
+        localStorage.setItem('appSettings', JSON.stringify(raw));
+        localStorage.setItem('theme', value === 'system' ? 'light' : value);
+        if (window.appSettings && typeof window.appSettings.saveSettings === 'function') window.appSettings.saveSettings();
+        if (window.appSettings && typeof window.appSettings.applySettings === 'function') window.appSettings.applySettings();
+    } catch (e) {
+        console.warn('setThemeSetting error', e);
+    }
+}
+
+function updateThemeStatus() {
+    const status = document.getElementById('themeStatus');
+    if (!status) return;
+    const s = getCurrentThemeSetting();
+    if (s === 'system') {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        status.textContent = prefersDark ? 'Dark (System)' : 'Light (System)';
+    } else {
+        status.textContent = s === 'dark' ? 'Dark' : 'Light';
+    }
+}
+
+function updateThemeIcon() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    const isDark = document.body.classList.contains('dark-mode');
+    btn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+}
+
+function handleThemeToggle() {
+    const current = getCurrentThemeSetting();
+    let effectiveDark = document.body.classList.contains('dark-mode');
+    if (current === 'system' && window.matchMedia) {
+        effectiveDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    const newSetting = effectiveDark ? 'light' : 'dark';
+    setThemeSetting(newSetting);
+    if (newSetting === 'dark') document.body.classList.add('dark-mode'); else document.body.classList.remove('dark-mode');
+    updateThemeIcon();
+    updateThemeStatus();
+    if (typeof showToast === 'function') showToast(`Switched to ${newSetting} mode`, 'info');
+}
+
+function initThemeToggleButton() {
+    const btn = document.getElementById('themeToggle');
+    if (!btn) return;
+    btn.removeEventListener('click', handleThemeToggle);
+    btn.addEventListener('click', (e) => { e.preventDefault(); handleThemeToggle(); });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initThemeToggleButton();
+    try {
+        if (window.appSettings && typeof window.appSettings.applySettings === 'function') {
+            window.appSettings.applySettings();
+        } else {
+            const legacy = localStorage.getItem('theme') || getCurrentThemeSetting();
+            if (legacy === 'dark') document.body.classList.add('dark-mode');
+            else if (legacy === 'light') document.body.classList.remove('dark-mode');
+        }
+    } catch (e) { }
+
+    updateThemeIcon();
+    updateThemeStatus();
+});
+
+function initSidebar(){
+    const toggle = $('#toggleSidebar');
+    const sidebar = $('.sidebar');
+    const main = $('.main-container');
+    if (toggle && sidebar && main) toggle.addEventListener('click', () => {
+        sidebar.classList.toggle('collapsed');
+        main.classList.toggle('collapsed');
+    });
+    $all('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            $all('.nav-link').forEach(l=>l.classList.remove('active'));
+            link.classList.add('active');
+            const page = link.dataset.page;
+            showPage(page);
+        });
+    });
+}
+function showPage(name){
+    if(!name) return;
+    $all('.page').forEach(p => p.classList.remove('active'));
+    const el = $(`#${name}-page`);
+    if (el) el.classList.add('active');
+}
+
+function loadSavedUsers(){
+    try { return JSON.parse(localStorage.getItem('savedUsers')||'[]'); }
+    catch(e){ return []; }
+}
+function saveSavedUsers(list){ localStorage.setItem('savedUsers', JSON.stringify(list||[])); }
+
+async function fetchUsers(){
+    try{
+        const res = await fetch('https://jsonplaceholder.typicode.com/users');
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        const saved = loadSavedUsers();
+        state.users = Array.isArray(data) ? data.concat(saved) : saved.slice();
+        state.currentPage = 1;
+        renderUserTable();
+        updateStats();
+    } catch(err){
+        console.error('fetchUsers', err);
+        const saved = loadSavedUsers();
+        state.users = saved.slice();
+        renderUserTable();
+        showToast('Could not fetch API users, loaded saved users', 'error');
+    }
+}
+
+function renderUserTable(){
+    const tbody = $('#userTableBody');
+    if (!tbody) return;
+    const search = ($('#userSearch')?.value || '').toLowerCase();
+    let list = Array.isArray(state.users) ? state.users.slice() : [];
+    if (search) {
+        list = list.filter(u => (u.name||'').toLowerCase().includes(search) || (u.email||'').toLowerCase().includes(search));
+    }
+    list.sort((a,b)=> state.sortOrder === 'asc' ? (a.name||'').localeCompare(b.name||'') : (b.name||'').localeCompare(a.name||''));
+    const totalPages = Math.max(1, Math.ceil(list.length / state.itemsPerPage));
+    if (state.currentPage > totalPages) state.currentPage = totalPages;
+    const start = (state.currentPage -1) * state.itemsPerPage;
+    const pageItems = list.slice(start, start + state.itemsPerPage);
+    tbody.innerHTML = '';
+    if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:#777">No users</td></tr>`;
+    } else {
+        for (const u of pageItems){
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${escapeHtml(u.id)}</td>
+                <td>${escapeHtml(u.name)}</td>
+                <td>${escapeHtml(u.email)}</td>
+                <td>${escapeHtml(u.address?.city||'')}</td>
+                <td>${escapeHtml(u.company?.name||'')}</td>`;
+            tbody.appendChild(row);
+        }
+    }
+    renderPagination(totalPages);
+}
+
+function renderPagination(totalPages){
+    const p = $('#pagination');
+    if (!p) return;
+    p.innerHTML = '';
+    for (let i=1;i<=totalPages;i++){
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        if (i === state.currentPage) btn.classList.add('active');
+        btn.addEventListener('click', ()=> { state.currentPage = i; renderUserTable(); });
+        p.appendChild(btn);
+    }
+}
+
+async function importRandomUser(){
+    try{
+        const id = Math.floor(Math.random()*10)+1;
+        const res = await fetch(`https://jsonplaceholder.typicode.com/users/${id}`);
+        if (!res.ok) throw new Error('import failed');
+        const user = await res.json();
+        user.id = Date.now();
+        state.users.push(user);
+        const saved = loadSavedUsers(); saved.push(user); saveSavedUsers(saved);
+        renderUserTable(); updateStats();
+        showToast('User imported', 'success');
+    } catch(e){
+        console.error(e);
+        showToast('Failed to import user', 'error');
+    }
+}
+
+function loadTasks(){
+    try { state.tasks = JSON.parse(localStorage.getItem('tasks')||'[]'); }
+    catch(e){ state.tasks = []; }
+}
+function saveTasks(){ localStorage.setItem('tasks', JSON.stringify(state.tasks||[])); }
+
+function initTaskForm(){
+    const form = $('#taskForm');
+    if (!form) return;
+    form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        addOrUpdateTask();
+    });
+}
+
+function validateTask(title, deadline){
+    if (!title || title.trim().length < 3) { showToast('Title min 3 chars', 'error'); return false; }
+    if (!deadline) { showToast('Deadline required', 'error'); return false; }
+    const d = new Date(deadline);
+    if (isNaN(d)) { showToast('Invalid deadline', 'error'); return false; }
+    return true;
+}
+
+function addOrUpdateTask(){
+    const title = ($('#taskTitle')?.value || '').trim();
+    const desc = ($('#taskDescription')?.value || '').trim();
+    const priority = ($('#taskPriority')?.value) || 'medium';
+    const deadline = ($('#taskDeadline')?.value) || '';
+    if (!validateTask(title, deadline)) return;
+
+    if (state.editingTaskId) {
+        const idx = state.tasks.findIndex(t=>t.id === state.editingTaskId);
+        if (idx !== -1) {
+            state.tasks[idx] = { ...state.tasks[idx], title, description: desc, priority, deadline };
+            showToast('Task updated', 'success');
+        }
+        state.editingTaskId = null;
+    } else {
+        const task = { id: Date.now(), title, description: desc, priority, deadline, status: 'pending', createdAt: new Date().toISOString() };
+        state.tasks.push(task);
+        showToast('Task added', 'success');
+    }
+    saveTasks();
+    renderTasks();
+    $('#taskForm')?.reset();
+}
+
+function editTask(id){
+    const t = state.tasks.find(x=>x.id===id);
+    if (!t) return;
+    $('#taskTitle').value = t.title || '';
+    $('#taskDescription').value = t.description || '';
+    $('#taskPriority').value = t.priority || 'medium';
+    $('#taskDeadline').value = t.deadline || '';
+    state.editingTaskId = id;
+    showToast('Editing task', 'info');
+    showPage('tasks');
+}
+
+function deleteTask(id){
+    showModal('Delete Task','Are you sure?', ()=> {
+        state.tasks = state.tasks.filter(t=>t.id!==id);
+        saveTasks();
+        renderTasks();
+        showToast('Task deleted', 'success');
+    });
+}
+
+function toggleTaskComplete(id){
+    const t = state.tasks.find(x=>x.id===id);
+    if (!t) return;
+    t.status = t.status === 'completed' ? 'pending' : 'completed';
+    saveTasks();
+    renderTasks();
+    showToast(`Task ${t.status}`, 'success');
+}
+
+function renderTasks(){
+    const container = $('#tasksList');
+    if (!container) return;
+    let list = Array.isArray(state.tasks) ? state.tasks.slice() : [];
+    const filter = state.currentFilter;
+    if (filter === 'high' || filter === 'medium' || filter === 'low') list = list.filter(t=>t.priority===filter);
+    else if (filter === 'upcoming'){
+        const today = new Date(); today.setHours(0,0,0,0);
+        list = list.filter(t => t.deadline && new Date(t.deadline) <= today);
+    }
+    container.innerHTML = '';
+    if (list.length === 0) {
+        container.innerHTML = `<p style="text-align:center;padding:30px;color:#777">No tasks</p>`;
+    } else {
+        for (const t of list){
+            const card = document.createElement('div');
+            card.className = `task-item ${t.priority||'medium'}`;
+            const dl = t.deadline ? new Date(t.deadline).toLocaleDateString() : 'No date';
+            card.innerHTML = `
+                <div class="task-header">
+                  <div>
+                    <div class="task-title">${escapeHtml(t.title)}</div>
+                    <div class="task-deadline">📅 ${escapeHtml(dl)}</div>
+                  </div>
+                  <span class="task-priority ${t.priority}">${escapeHtml((t.priority||'').toUpperCase())}</span>
+                </div>
+                <p class="task-description">${escapeHtml(t.description)}</p>
+                <div style="display:flex;gap:8px;margin-top:10px;">
+                  <button class="task-btn-complete">${t.status==='completed'?'Undo':'Complete'}</button>
+                  <button class="task-btn-edit">Edit</button>
+                  <button class="task-btn-delete">Delete</button>
+                </div>
+            `;
+            const [btnComplete, btnEdit, btnDelete] = Array.from(card.querySelectorAll('button'));
+            btnComplete.addEventListener('click', ()=> toggleTaskComplete(t.id));
+            btnEdit.addEventListener('click', ()=> editTask(t.id));
+            btnDelete.addEventListener('click', ()=> deleteTask(t.id));
+            container.appendChild(card);
+        }
+    }
+    renderDashboardRecent();
+    updateStats();
+}
+
+function ensureDashboardRecentContainer(){
+    const dashboard = $('#dashboard-page');
+    if (!dashboard) return null;
+    let wrapper = $('#dashboardTasks');
+    if (wrapper) return wrapper;
+    const container = document.createElement('div');
+    container.className = 'chart-container';
+    container.style.marginTop = '20px';
+    container.innerHTML = `<h2>Recent Tasks</h2><div id="dashboardTasks" class="tasks-list"></div>`;
+    dashboard.appendChild(container);
+    return $('#dashboardTasks');
+}
+
+function renderDashboardRecent(){
+    const container = ensureDashboardRecentContainer();
+    if (!container) return;
+    container.innerHTML = '';
+    if (!Array.isArray(state.tasks) || state.tasks.length === 0) {
+        container.innerHTML = `<p style="color:#999;padding:12px;">No tasks yet</p>`;
+        return;
+    }
+    const upcoming = state.tasks
+        .filter(t => t.deadline)
+        .map(t => ({ ...t, __dl: new Date(t.deadline) }))
+        .filter(t => !isNaN(t.__dl))
+        .sort((a,b)=> a.__dl - b.__dl)
+        .slice(0,3);
+    if (upcoming.length === 0) {
+        container.innerHTML = `<p style="color:#999;padding:12px;">No upcoming deadlines</p>`;
+        return;
+    }
+    for (const t of upcoming){
+        const item = document.createElement('div');
+        item.className = `task-item ${t.priority||'medium'}`;
+        item.style.padding = '10px';
+        item.style.marginBottom = '10px';
+        const dlText = isNaN(t.__dl) ? 'No date' : t.__dl.toLocaleDateString();
+        item.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div style="font-weight:600">${escapeHtml(t.title)}</div>
+              <div style="font-size:12px;color:#666">${escapeHtml(dlText)}</div>
+            </div>
+            <div style="margin-top:6px;display:flex;gap:8px;align-items:center">
+              <span class="task-priority ${t.priority}" style="font-size:12px;padding:4px 8px;border-radius:4px;text-transform:uppercase;">${escapeHtml(t.priority)}</span>
+              <span class="task-status ${t.status}" style="font-size:12px;padding:4px 8px;border-radius:4px;">${t.status==='completed'?'Completed':'Pending'}</span>
+              <button class="task-edit-mini" style="margin-left:auto;padding:6px 8px">Edit</button>
+            </div>
+        `;
+        item.querySelector('.task-edit-mini')?.addEventListener('click', ()=> editTask(t.id));
+        container.appendChild(item);
+    }
+}
+
+function initTaskFilters(){
+    $all('.filter-btn').forEach(btn => btn.addEventListener('click', ()=>{
+        $all('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        state.currentFilter = btn.dataset.filter || 'all';
+        renderTasks();
+    }));
+}
+
+function initEventListeners(){
+    const userSearch = $('#userSearch');
+    if (userSearch) userSearch.addEventListener('input', ()=> { state.currentPage = 1; renderUserTable(); });
+
+    $('#sortAZ')?.addEventListener('click', ()=> { state.sortOrder='asc'; state.currentPage=1; renderUserTable(); showToast('Sorted A-Z','info'); });
+    $('#sortZA')?.addEventListener('click', ()=> { state.sortOrder='desc'; state.currentPage=1; renderUserTable(); showToast('Sorted Z-A','info'); });
+
+    $('#importRandomUser')?.addEventListener('click', importRandomUser);
+    $('#themeToggle')?.addEventListener('click', toggleTheme);
+
+    $('#profileBtn')?.addEventListener('click', ()=> $('#dropdownMenu')?.classList.toggle('active'));
+    document.addEventListener('click', (e)=> { if (!e.target.closest('.profile-dropdown')) $('#dropdownMenu')?.classList.remove('active'); });
+
+    document.addEventListener('click', (e)=> {
+        if (e.target && e.target.id === 'closeModal') $('#modal')?.classList.remove('show');
+    });
+}
+
+function updateStats(){
+    $('#totalUsers') && ($('#totalUsers').textContent = String(state.users.length || 0));
+    $('#activeTasks') && ($('#activeTasks').textContent = String((state.tasks||[]).filter(t=>t.status==='pending').length));
+    $('#completedTasks') && ($('#completedTasks').textContent = String((state.tasks||[]).filter(t=>t.status==='completed').length));
+}
+
+function init(){
+    loadTasks();
+    initTheme();
+    initSidebar();
+    initNavbarInitSafe();
+    initEventListeners();
+    initTaskForm();
+    initTaskFilters();
+    fetchUsers();
+    renderTasks();
+}
+function initNavbarInitSafe(){
+    $('#notificationBtn')?.addEventListener('click', ()=> showToast('No new notifications','info'));
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+
+(function(){
+    const appState = window.state || (window.state = { users: [], tasks: [], currentPage:1, itemsPerPage:5, sortOrder:'asc', currentFilter:'all' });
+
+    const defaultSettings = {
+        theme: 'light',
+        itemsPerPage: 5,
+        sortOrder: 'asc',
+        showNotifications: true
+    };
+
+    let systemMq = null;
+    let systemListener = null;
+
+    function loadSettings(){
+        try {
+            const raw = localStorage.getItem('appSettings');
+            appState.settings = raw ? JSON.parse(raw) : { ...defaultSettings };
+        } catch(e) {
+            appState.settings = { ...defaultSettings };
+        }
+        applySettings();
+    }
+
+    function saveSettings(){
+        try {
+            localStorage.setItem('appSettings', JSON.stringify(appState.settings || defaultSettings));
+        } catch(e){
+            console.error('saveSettings', e);
+        }
+    }
+
+    function resolveSystemPref() {
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    function applySettings(){
+        const s = appState.settings || defaultSettings;
+
+        if (systemMq && systemListener) {
+            try { systemMq.removeEventListener('change', systemListener); } catch(e){ try { systemMq.removeListener(systemListener); } catch(_){} }
+            systemMq = null; systemListener = null;
+        }
+
+        if (s.theme === 'dark') {
+            document.body.classList.add('dark-mode');
+        } else if (s.theme === 'light') {
+            document.body.classList.remove('dark-mode');
+        } else {
+            const prefersDark = resolveSystemPref();
+            document.body.classList.toggle('dark-mode', prefersDark);
+
+            if (window.matchMedia) {
+                systemMq = window.matchMedia('(prefers-color-scheme: dark)');
+                systemListener = (e) => {
+                    document.body.classList.toggle('dark-mode', e.matches);
+                    updateThemeStatus();
+                    updateThemeIcon();
+                };
+                try { systemMq.addEventListener('change', systemListener); } catch(err){
+                    try { systemMq.addListener(systemListener); } catch(e){}
+                }
+            }
+        }
+
+        appState.itemsPerPage = Number(s.itemsPerPage) || defaultSettings.itemsPerPage;
+        appState.sortOrder = s.sortOrder || defaultSettings.sortOrder;
+        appState.showNotifications = !!s.showNotifications;
+
+        const elTheme = document.getElementById('settingsThemeSelect');
+        if (elTheme) elTheme.value = s.theme;
+
+        const radios = document.querySelectorAll('input[name="themeOption"]');
+        if (radios && radios.length) {
+            radios.forEach(r => { r.checked = (r.value === s.theme); });
+        }
+
+        const elItems = document.getElementById('settingsItemsPerPage');
+        if (elItems) elItems.value = appState.itemsPerPage;
+        const elSort = document.getElementById('settingsSortOrder');
+        if (elSort) elSort.value = appState.sortOrder;
+        const elNotif = document.getElementById('settingsShowNotifications');
+        if (elNotif) elNotif.checked = !!s.showNotifications;
+
+        updateThemeStatus();
+        updateThemeIcon();
+
+        if (typeof renderUserTable === 'function') renderUserTable();
+        if (typeof renderTasks === 'function') renderTasks();
+    }
+
+    function updateThemeStatus(){
+        const status = document.getElementById('themeStatus');
+        if (!status) return;
+        const s = appState.settings?.theme || defaultSettings.theme;
+        if (s === 'system') {
+            status.textContent = resolveSystemPref() ? 'Dark (System)' : 'Light (System)';
+        } else {
+            status.textContent = s === 'dark' ? 'Dark' : 'Light';
+        }
+    }
+
+    function updateThemeIcon(){
+        const btn = document.getElementById('themeToggle');
+        if (!btn) return;
+        const isDark = document.body.classList.contains('dark-mode');
+        btn.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-regular fa-moon"></i>';
+    }
+    function toggleThemeFromButton(){
+        const currentSetting = appState.settings?.theme || defaultSettings.theme;
+        let effectiveDark = document.body.classList.contains('dark-mode');
+        if (currentSetting === 'system') effectiveDark = resolveSystemPref();
+
+        appState.settings.theme = effectiveDark ? 'light' : 'dark';
+        saveSettings();
+        applySettings();
+        if (typeof showToast === 'function' && appState.showNotifications) showToast('Theme saved', 'info');
+    }
+
+    function initSettingsUI(){
+        const themeSelect = document.getElementById('settingsThemeSelect');
+        const radios = document.querySelectorAll('input[name="themeOption"]');
+        const itemsInput = document.getElementById('settingsItemsPerPage');
+        const sortSelect = document.getElementById('settingsSortOrder');
+        const notifCheckbox = document.getElementById('settingsShowNotifications');
+        const clearTasksBtn = document.getElementById('clearTasksBtn');
+        const clearUsersBtn = document.getElementById('clearUsersBtn');
+        const resetBtn = document.getElementById('resetSettingsBtn');
+
+        if (themeSelect) themeSelect.addEventListener('change', (e) => {
+            appState.settings.theme = e.target.value;
+            saveSettings();
+            applySettings();
+            if (typeof showToast === 'function' && appState.showNotifications) showToast('Theme setting saved','info');
+        });
+        if (radios && radios.length) {
+            radios.forEach(r => {
+                r.addEventListener('change', (e) => {
+                    if (e.target.checked) {
+                        appState.settings.theme = e.target.value;
+                        saveSettings();
+                        applySettings();
+                        if (typeof showToast === 'function' && appState.showNotifications) showToast('Theme setting saved','info');
+                    }
+                });
+            });
+        }
+
+        if (itemsInput) itemsInput.addEventListener('change', (e) => {
+            const v = Math.max(1, Math.min(50, Number(e.target.value) || defaultSettings.itemsPerPage));
+            appState.settings.itemsPerPage = v;
+            saveSettings();
+            applySettings();
+            if (typeof showToast === 'function' && appState.showNotifications) showToast('Items per page updated','info');
+        });
+
+        if (sortSelect) sortSelect.addEventListener('change', (e) => {
+            appState.settings.sortOrder = e.target.value;
+            saveSettings();
+            applySettings();
+            if (typeof showToast === 'function' && appState.showNotifications) showToast('Default sort updated','info');
+        });
+
+        if (notifCheckbox) notifCheckbox.addEventListener('change', (e) => {
+            appState.settings.showNotifications = !!e.target.checked;
+            saveSettings();
+            applySettings();
+            if (typeof showToast === 'function' && appState.showNotifications) showToast('Notification preference saved','info');
+        });
+
+        if (clearTasksBtn) clearTasksBtn.addEventListener('click', ()=> {
+            const confirmClear = () => {
+                localStorage.removeItem('tasks');
+                appState.tasks = [];
+                if (typeof renderTasks === 'function') renderTasks();
+                if (typeof showToast === 'function' && appState.showNotifications) showToast('Saved tasks cleared','success');
+            };
+            if (typeof showModal === 'function') showModal('Clear Tasks','Delete all saved tasks? This cannot be undone.', confirmClear);
+            else if (confirm('Delete all saved tasks?')) confirmClear();
+        });
+
+        if (clearUsersBtn) clearUsersBtn.addEventListener('click', ()=> {
+            const confirmClear = () => {
+                localStorage.removeItem('savedUsers');
+                if (typeof fetchUsers === 'function') fetchUsers();
+                if (typeof showToast === 'function' && appState.showNotifications) showToast('Saved users cleared','success');
+            };
+            if (typeof showModal === 'function') showModal('Clear Users','Remove locally saved/imported users?', confirmClear);
+            else if (confirm('Remove locally saved/imported users?')) confirmClear();
+        });
+
+        if (resetBtn) resetBtn.addEventListener('click', ()=> {
+            const confirmReset = () => {
+                appState.settings = { ...defaultSettings };
+                saveSettings();
+                applySettings();
+                if (typeof showToast === 'function' && appState.showNotifications) showToast('Settings reset','success');
+            };
+            if (typeof showModal === 'function') showModal('Reset Settings','Reset settings to defaults?', confirmReset);
+            else if (confirm('Reset settings to defaults?')) confirmReset();
+        });
+
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleThemeFromButton();
+            });
+        }
+    }
+    document.addEventListener('DOMContentLoaded', ()=> {
+        loadSettings();
+        initSettingsUI();
+    });
+    window.appSettings = {
+        loadSettings,
+        saveSettings,
+        applySettings,
+        initSettingsUI
+    };
+    window.updateThemeIcon = updateThemeIcon;
+})();
+
+    </script>
+</body>
+</html>
